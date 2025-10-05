@@ -131,7 +131,7 @@ class BackendTester:
     def test_gesture_detection_valid(self):
         """Test gesture detection with valid image data"""
         try:
-            # Create test image
+            # Test with simple white image first
             test_image_b64 = self.create_test_image_base64()
             
             if not test_image_b64:
@@ -157,7 +157,8 @@ class BackendTester:
                     if data["success"]:
                         hands_count = len(data["hands"])
                         self.log_test("Gesture Detection (Valid)", True, 
-                                    f"MediaPipe processing successful, detected {hands_count} hands", data)
+                                    f"MediaPipe processing successful, detected {hands_count} hands", 
+                                    {"hands_detected": hands_count, "gesture": data.get("gesture_prediction")})
                     else:
                         self.log_test("Gesture Detection (Valid)", True, 
                                     f"MediaPipe processed but no hands detected: {data['message']}", data)
@@ -171,6 +172,47 @@ class BackendTester:
                 
         except Exception as e:
             self.log_test("Gesture Detection (Valid)", False, f"Error: {str(e)}")
+    
+    def test_gesture_detection_with_hand_shape(self):
+        """Test gesture detection with hand-shaped image"""
+        try:
+            # Test with hand-shaped image
+            test_image_b64 = self.create_test_image_base64(with_hand_shape=True)
+            
+            if not test_image_b64:
+                self.log_test("Gesture Detection (Hand Shape)", False, "Failed to create hand-shaped test image")
+                return
+            
+            payload = {
+                "image_data": test_image_b64,
+                "timestamp": datetime.now().isoformat()
+            }
+            
+            response = self.session.post(
+                f"{self.base_url}/detect-gesture",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success"):
+                    hands_count = len(data.get("hands", []))
+                    gesture = data.get("gesture_prediction", "none")
+                    confidence = data.get("confidence", 0.0)
+                    
+                    self.log_test("Gesture Detection (Hand Shape)", True, 
+                                f"Detected {hands_count} hands, gesture: {gesture} (confidence: {confidence:.2f})", 
+                                {"hands": hands_count, "gesture": gesture, "confidence": confidence})
+                else:
+                    self.log_test("Gesture Detection (Hand Shape)", True, 
+                                f"No hands detected in hand-shaped image: {data.get('message', 'No message')}")
+            else:
+                self.log_test("Gesture Detection (Hand Shape)", False, 
+                            f"HTTP {response.status_code}: {response.text}")
+                
+        except Exception as e:
+            self.log_test("Gesture Detection (Hand Shape)", False, f"Error: {str(e)}")
     
     def test_gesture_detection_invalid(self):
         """Test gesture detection with invalid image data"""
