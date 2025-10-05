@@ -402,6 +402,7 @@ class BackendTester:
         self.test_health_check()
         self.test_gesture_library()
         self.test_gesture_detection_valid()
+        self.test_gesture_detection_with_hand_shape()
         self.test_gesture_detection_invalid()
         self.test_tts_functionality()
         self.test_mongodb_connection()
