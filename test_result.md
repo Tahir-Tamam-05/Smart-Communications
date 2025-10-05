@@ -131,6 +131,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Basic rule-based gesture classification for 8 gestures (thumbs_up, peace_sign, pointing, fist, two, three, four, five). Tested via /api/gesture-library endpoint"
+      - working: true
+        agent: "testing"
+        comment: "Gesture library API tested successfully: returns all 8 supported gestures with proper JSON structure. Classification system integrated with MediaPipe detection endpoint"
 
   - task: "Text-to-Speech Backend API"
     implemented: true
