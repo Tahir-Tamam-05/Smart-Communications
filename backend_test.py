@@ -36,11 +36,39 @@ class BackendTester:
         status = "✅ PASS" if success else "❌ FAIL"
         print(f"{status} {test_name}: {details}")
         
-    def create_test_image_base64(self, width: int = 640, height: int = 480) -> str:
+    def create_test_image_base64(self, width: int = 640, height: int = 480, with_hand_shape: bool = False) -> str:
         """Create a simple test image and convert to base64"""
         try:
-            # Create a simple test image (white background with some shapes)
+            # Create a simple test image (white background)
             img = Image.new('RGB', (width, height), color='white')
+            
+            if with_hand_shape:
+                # Draw a simple hand-like shape for better testing
+                from PIL import ImageDraw
+                draw = ImageDraw.Draw(img)
+                
+                # Draw a simple hand outline (palm + fingers)
+                center_x, center_y = width // 2, height // 2
+                
+                # Palm (circle)
+                palm_radius = 80
+                draw.ellipse([center_x - palm_radius, center_y - palm_radius, 
+                             center_x + palm_radius, center_y + palm_radius], 
+                            fill='peachpuff', outline='black', width=2)
+                
+                # Fingers (rectangles)
+                finger_width = 20
+                finger_length = 60
+                
+                # Draw 5 fingers
+                for i in range(5):
+                    angle_offset = (i - 2) * 0.3  # Spread fingers
+                    finger_x = center_x + int(angle_offset * 40)
+                    finger_y = center_y - palm_radius - finger_length
+                    
+                    draw.rectangle([finger_x - finger_width//2, finger_y,
+                                  finger_x + finger_width//2, center_y - palm_radius],
+                                 fill='peachpuff', outline='black', width=2)
             
             # Convert to base64
             buffer = io.BytesIO()
