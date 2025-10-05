@@ -53,9 +53,9 @@ try:
     tts_engine = pyttsx3.init()
     tts_engine.setProperty('rate', 150)
     tts_engine.setProperty('volume', 0.9)
-    logger.info("TTS engine initialized successfully")
+    print("TTS engine initialized successfully")
 except Exception as e:
-    logger.warning(f"TTS engine initialization failed: {e}. TTS features will be disabled.")
+    print(f"TTS engine initialization failed: {e}. TTS features will be disabled.")
 
 # Define Models
 class StatusCheck(BaseModel):
