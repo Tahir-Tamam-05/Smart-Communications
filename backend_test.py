@@ -240,8 +240,8 @@ class BackendTester:
     def test_custom_gesture_create(self):
         """Test custom gesture creation"""
         try:
-            # Create test image for gesture training
-            test_image_b64 = self.create_test_image_base64()
+            # Create test image for gesture training with hand shape
+            test_image_b64 = self.create_test_image_base64(with_hand_shape=True)
             
             if not test_image_b64:
                 self.log_test("Custom Gesture Create", False, "Failed to create test image")
