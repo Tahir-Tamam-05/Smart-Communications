@@ -274,6 +274,9 @@ async def detect_gesture(request: GestureDetectionRequest):
 async def speak_text(request: TTSRequest):
     """Convert text to speech"""
     try:
+        if not tts_engine:
+            return {"success": False, "message": "TTS engine not available"}
+            
         def speak():
             tts_engine.setProperty('rate', request.rate)
             tts_engine.say(request.text)
@@ -288,7 +291,7 @@ async def speak_text(request: TTSRequest):
         
     except Exception as e:
         logging.error(f"TTS error: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"TTS error: {str(e)}")
+        return {"success": False, "message": f"TTS error: {str(e)}"}
 
 @api_router.post("/custom-gesture", response_model=CustomGesture)
 async def create_custom_gesture(request: CustomGestureCreate):
