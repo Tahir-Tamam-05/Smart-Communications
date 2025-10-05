@@ -47,10 +47,15 @@ hands = mp_hands.Hands(
     min_tracking_confidence=0.5
 )
 
-# Initialize TTS engine
-tts_engine = pyttsx3.init()
-tts_engine.setProperty('rate', 150)
-tts_engine.setProperty('volume', 0.9)
+# Initialize TTS engine with error handling
+tts_engine = None
+try:
+    tts_engine = pyttsx3.init()
+    tts_engine.setProperty('rate', 150)
+    tts_engine.setProperty('volume', 0.9)
+    logger.info("TTS engine initialized successfully")
+except Exception as e:
+    logger.warning(f"TTS engine initialization failed: {e}. TTS features will be disabled.")
 
 # Define Models
 class StatusCheck(BaseModel):
