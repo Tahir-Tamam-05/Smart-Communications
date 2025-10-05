@@ -161,6 +161,9 @@ backend:
       - working: true
         agent: "main"
         comment: "MongoDB storage for custom gestures implemented with CRUD operations"
+      - working: true
+        agent: "testing"
+        comment: "Custom gesture APIs tested successfully: GET /api/custom-gestures returns empty list (no gestures created yet), POST /api/custom-gesture properly validates hand detection in training images. MongoDB connection verified through status endpoints"
 
 frontend:
   - task: "Camera Integration with Expo Camera"
